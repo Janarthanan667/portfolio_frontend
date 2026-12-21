@@ -1,6 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { fetchGlobal, resolveMediaUrl } from '../lib/cms';
+import HighlightTitle from './HighlightTitle';
+import GridDistortion from './GridDistortion';
 
 export default function About() {
   const trackRef = useRef(null);
@@ -8,6 +10,7 @@ export default function About() {
   const [aboutData, setAboutData] = useState({
     sectionLabel: 'Background',
     sectionTitle: 'Hello! This is Sharmile S.',
+    highlightText: 'Sharmile S.',
     profileImageUrl: '/assets/images/sharmile_profile.png',
     experiences: [
       {
@@ -50,7 +53,9 @@ export default function About() {
       <div className="container">
         <div className="section-header">
           <span className="section-label">{aboutData.sectionLabel}</span>
-          <h2 className="section-title">{aboutData.sectionTitle}</h2>
+          <h2 className="section-title">
+            <HighlightTitle text={aboutData.sectionTitle} highlight={aboutData.highlightText} />
+          </h2>
         </div>
 
         <div className="about-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(320px, 420px) 1fr', gap: '48px', alignItems: 'flex-start' }}>
@@ -72,10 +77,18 @@ export default function About() {
             }}
           >
             <div style={{ width: '100%', aspectRatio: '4/5', overflow: 'hidden' }}>
-              <img
-                src={aboutData.profileImageUrl}
-                alt="Sharmile S"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              <GridDistortion
+                imageSrc={aboutData.profileImageUrl}
+                grid={15}
+                radius={0.18}
+                strength={0.15}
+                relaxation={0.96}
+                mode="hover"
+                softness={0}
+                chroma={0}
+                idle={0.3}
+                clickRipple={true}
+                intro={true}
               />
             </div>
           </motion.div>

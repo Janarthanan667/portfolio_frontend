@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, Linkedin, Send, MapPin, CheckCircle } from 'lucide-react';
 import { fetchGlobal, postInquiry } from '../lib/cms';
+import HighlightTitle from './HighlightTitle';
 
 export default function Contact() {
   const [contactInfo, setContactInfo] = useState({
     sectionLabel: 'Get in Touch',
     title: 'Bring Me a Hard Problem',
+    highlightText: 'Hard Problem',
     description:
       'Whether you are looking for a C++ software engineer, Linux systems developer, or wireless networking specialist, feel free to reach out.',
     email: 'ssharmile24@gmail.com',
@@ -53,7 +55,7 @@ export default function Contact() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           <span className="section-label">{contactInfo.sectionLabel}</span>
           <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '48px', fontWeight: 400, color: 'var(--text-heading)', lineHeight: 1.2 }}>
-            {contactInfo.title}
+            <HighlightTitle text={contactInfo.title} highlight={contactInfo.highlightText} />
           </h2>
           <p style={{ fontSize: '20px', color: 'var(--text-muted)', lineHeight: 1.6 }}>
             {contactInfo.description}
@@ -61,6 +63,7 @@ export default function Contact() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <a
+              className="contact-info-card"
               href={`mailto:${contactInfo.email}`}
               style={{
                 display: 'flex',
@@ -86,6 +89,7 @@ export default function Contact() {
             </a>
 
             <a
+              className="contact-info-card"
               href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`}
               style={{
                 display: 'flex',
@@ -111,6 +115,7 @@ export default function Contact() {
             </a>
 
             <div
+              className="contact-info-card"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -199,8 +204,11 @@ export default function Contact() {
               <label htmlFor="subject" style={{ fontSize: '16px', fontWeight: 600, color: 'var(--text-heading)' }}>
                 Subject
               </label>
-              <select
+              <input
+                type="text"
                 id="subject"
+                required
+                placeholder="For what purpose"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 style={{
@@ -213,12 +221,7 @@ export default function Contact() {
                   color: 'var(--text-main)',
                   outline: 'none'
                 }}
-              >
-                <option value="Software Engineering Role">Software Engineering Role (C++ / Linux)</option>
-                <option value="Networking & Systems Integration">Networking & Systems Integration (Wi-Fi / Cellular / BT)</option>
-                <option value="Consulting / Freelance Project">Embedded Systems / IPC Consulting</option>
-                <option value="Just saying hi">Just saying hi / Professional Networking</option>
-              </select>
+              />
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

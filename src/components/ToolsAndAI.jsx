@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
 import { fetchGlobal } from '../lib/cms';
+import HighlightTitle from './HighlightTitle';
 import {
   Code,
   Settings,
@@ -240,6 +241,7 @@ export default function ToolsAndAI() {
   const [sectionHeader, setSectionHeader] = useState({
     label: 'TECHNICAL STACK',
     title: 'My Skill Universe',
+    highlightText: 'Universe',
   });
 
   const [categories, setCategories] = useState(SKILL_CATEGORIES);
@@ -250,6 +252,7 @@ export default function ToolsAndAI() {
         setSectionHeader((prev) => ({
           label: data.label || prev.label,
           title: data.title || prev.title,
+          highlightText: data.highlightText !== undefined ? data.highlightText : prev.highlightText,
         }));
         if (Array.isArray(data.categories) && data.categories.length > 0) {
           const mapped = data.categories.map((cat, idx) => ({
@@ -294,7 +297,9 @@ export default function ToolsAndAI() {
               <span className="skill-universe-dash" />
               <span className="skill-universe-genre-tag">{sectionHeader.label}</span>
             </div>
-            <h2 className="skill-universe-title">{sectionHeader.title}</h2>
+            <h2 className="skill-universe-title">
+              <HighlightTitle text={sectionHeader.title} highlight={sectionHeader.highlightText} />
+            </h2>
           </div>
 
           {/* Two-Column Split Layout */}
