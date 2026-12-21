@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import * as LucideIcons from 'lucide-react';
 import { Cpu, Wifi, Radio, Bluetooth, Network, Box } from 'lucide-react';
 import { fetchGlobal } from '../lib/cms';
+import HighlightTitle from './HighlightTitle';
 
 const ICON_MAP = { Cpu, Wifi, Radio, Bluetooth, Network, Box };
 
@@ -54,7 +55,10 @@ export default function Expertise() {
   const [sectionHeader, setSectionHeader] = useState({
     label: 'Core Competencies',
     title: 'Engineering expertise built across C++, Linux & Wireless integration',
+    highlightText: 'Wireless integration',
     desc: 'Core principles guiding my development from low-level driver configuration to asynchronous IPC and production deployment.',
+    quoteText: '"Reliable networking is built on clean architecture, deterministic IPC, and rigorous system integration."',
+    quoteAuthor: '— Sharmile S',
   });
 
   useEffect(() => {
@@ -63,7 +67,10 @@ export default function Expertise() {
         setSectionHeader((prev) => ({
           label: data.label || prev.label,
           title: data.title || prev.title,
+          highlightText: data.highlightText !== undefined ? data.highlightText : prev.highlightText,
           desc: data.description || prev.desc,
+          quoteText: data.quoteText || prev.quoteText,
+          quoteAuthor: data.quoteAuthor || prev.quoteAuthor,
         }));
         if (Array.isArray(data.items) && data.items.length > 0) {
           setPillars(
@@ -82,7 +89,9 @@ export default function Expertise() {
       <div className="container">
         <div className="section-header">
           <span className="section-label">{sectionHeader.label}</span>
-          <h2 className="section-title">{sectionHeader.title}</h2>
+          <h2 className="section-title">
+            <HighlightTitle text={sectionHeader.title} highlight={sectionHeader.highlightText} />
+          </h2>
           <p className="section-desc">
             {sectionHeader.desc}
           </p>
@@ -284,10 +293,10 @@ export default function Expertise() {
               margin: '0 auto 16px'
             }}
           >
-            "Reliable networking is built on clean architecture, deterministic IPC, and rigorous system integration."
+            {sectionHeader.quoteText}
           </p>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-light)' }}>
-            — Sharmile S
+            {sectionHeader.quoteAuthor}
           </span>
         </div>
       </div>

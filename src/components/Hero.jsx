@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, Eye } from 'lucide-react';
 import { fetchGlobal, resolveMediaUrl } from '../lib/cms';
+import GridDistortion from './GridDistortion';
 
 function AnimatedCounter({ value, decimals = 0, duration = 1.8 }) {
   const [displayValue, setDisplayValue] = useState(decimals > 0 ? (0).toFixed(decimals) : "0");
@@ -249,7 +250,7 @@ export default function Hero() {
                 color: 'var(--text-heading)',
                 border: '1px solid var(--border-subtle)',
                 borderRadius: '4px',
-                fontSize: '14px',
+                fontSize: '20px',
                 fontWeight: 600,
                 textDecoration: 'none',
                 transition: 'all 0.2s ease',
@@ -272,7 +273,7 @@ export default function Hero() {
                 background: 'var(--text-heading)',
                 color: 'var(--bg-primary)',
                 borderRadius: '4px',
-                fontSize: '14px',
+                fontSize: '20px',
                 fontWeight: 600,
                 textDecoration: 'none',
                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
@@ -301,17 +302,21 @@ export default function Hero() {
             width: '100%'
           }}
         >
-          <img
-            className="hero-portrait-img"
-            src={heroData.profileImageUrl}
-            alt="Sharmile S"
-            style={{
-              width: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center 15%',
-              display: 'block'
-            }}
-          />
+          <div className="hero-portrait-img" style={{ width: '100%', height: '100%', minHeight: '520px', position: 'relative' }}>
+            <GridDistortion
+              imageSrc={heroData.profileImageUrl}
+              grid={15}
+              radius={0.18}
+              strength={0.15}
+              relaxation={0.96}
+              mode="hover"
+              softness={0}
+              chroma={0}
+              idle={0.3}
+              clickRipple={true}
+              intro={true}
+            />
+          </div>
 
           {/* Bottom subtle dark gradient to blend into page theme */}
           <div

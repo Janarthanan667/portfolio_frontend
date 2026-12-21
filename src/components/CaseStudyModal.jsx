@@ -131,11 +131,6 @@ export default function CaseStudyModal({ project, onClose }) {
               </div>
             </div>
 
-            {/* Showcase Image */}
-            <div style={{ width: '100%', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border-subtle)' }}>
-              <img src={project.image} alt={project.title} style={{ width: '100%', height: 'auto', display: 'block' }} />
-            </div>
-
             {/* Executive Overview */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '20px', fontWeight: 700, color: 'var(--text-heading)' }}>

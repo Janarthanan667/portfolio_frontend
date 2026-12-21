@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, TrendingUp, Layers, ExternalLink, Image as ImageIcon } from 'lucide-react';
 import { fetchCollection, fetchGlobal, resolveMediaUrl } from '../lib/cms';
+import HighlightTitle from './HighlightTitle';
 
 const projectsData = {
   wifi_access_point: {
@@ -125,6 +126,7 @@ const projectsData = {
 export default function SelectedWorks({ onSelectProject }) {
   const [projects, setProjects] = useState(() => Object.values(projectsData));
   const [sectionTitle, setSectionTitle] = useState('Featured Works');
+  const [highlightText, setHighlightText] = useState('Works');
 
   useEffect(() => {
     const mapProject = (p) => ({
@@ -142,6 +144,7 @@ export default function SelectedWorks({ onSelectProject }) {
 
     fetchGlobal('featured-works').then((data) => {
       if (data?.title) setSectionTitle(data.title);
+      if (data?.highlightText !== undefined) setHighlightText(data.highlightText);
       if (Array.isArray(data?.projects) && data.projects.length > 0 && typeof data.projects[0] === 'object') {
         setProjects(data.projects.map(mapProject));
         return;
@@ -202,7 +205,7 @@ export default function SelectedWorks({ onSelectProject }) {
               letterSpacing: '-0.02em'
             }}
           >
-            {sectionTitle}
+            <HighlightTitle text={sectionTitle} highlight={highlightText} />
           </h2>
         </div>
 
@@ -284,7 +287,7 @@ export default function SelectedWorks({ onSelectProject }) {
                         >
                           <div
                             className="ribbon-track ribbon-scroll-left"
-                            style={{ animationDuration: `${proj.ribbon?.speed || 20}s` }}
+                            style={{ animationDuration: `${proj.ribbon?.speed || 6}s` }}
                           >
                             <span
                               style={{
@@ -344,7 +347,7 @@ export default function SelectedWorks({ onSelectProject }) {
                         >
                           <div
                             className="ribbon-track ribbon-scroll-right"
-                            style={{ animationDuration: `${proj.ribbon?.speed || 20}s` }}
+                            style={{ animationDuration: `${proj.ribbon?.speed || 6}s` }}
                           >
                             <span
                               style={{
