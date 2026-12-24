@@ -554,12 +554,6 @@ body {
     grid-template-columns: 1fr !important;
   }
 
-  .project-stack-card {
-    position: relative !important;
-    top: auto !important;
-    margin-bottom: 24px !important;
-  }
-
   /* Core Competencies */
   .competencies-grid {
     grid-template-columns: 1fr !important;
