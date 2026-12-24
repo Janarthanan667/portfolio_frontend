@@ -486,3 +486,130 @@ img {
   border-color: var(--accent-primary) !important;
   box-shadow: 0 14px 36px rgba(56, 189, 248, 0.12) !important;
 }
+
+/* ==========================================================================
+   MOBILE RESPONSIVE (<= 768px)
+   ========================================================================== */
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .section {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+
+  .section-title,
+  .skill-universe-title,
+  #works h2,
+  #contact h2 {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  .section-desc,
+  .competency-desc,
+  .skill-card-desc,
+  .timeline-desc-text {
+    font-size: 16px !important;
+  }
+
+  .competency-title,
+  .skill-card-name,
+  .timeline-company-title {
+    font-size: 20px !important;
+  }
+
+  .timeline-role-title {
+    font-size: 22px !important;
+  }
+
+  .skill-details-breadcrumb {
+    font-size: 20px !important;
+  }
+
+  /* Hero */
+  .hero-grid-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .hero-grid-layout > div:first-child {
+    padding: 36px 20px !important;
+  }
+
+  .hero-portrait-img {
+    min-height: 340px !important;
+    height: 380px !important;
+  }
+
+  /* Featured Works */
+  .project-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .project-stack-card {
+    position: relative !important;
+    top: auto !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* Core Competencies */
+  .competencies-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Skill Universe */
+  .skill-universe-card {
+    padding: 20px 16px !important;
+  }
+
+  .skill-universe-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .skill-cards-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .skill-categories-col {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 12px !important;
+    padding-bottom: 8px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .skill-categories-col .cat-btn {
+    flex: 0 0 260px !important;
+    width: 260px !important;
+    min-width: 260px !important;
+  }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .about-profile-card {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  /* Contact */
+  #contact .container {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+}
