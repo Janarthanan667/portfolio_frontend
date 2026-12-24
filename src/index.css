@@ -496,15 +496,14 @@ body {
 }
 
 @media (min-width: 769px) {
-  .hero-grid-layout {
-    max-height: 680px;
-    overflow: hidden;
+  .hero-image-col {
+    height: 100%;
   }
 
   .hero-portrait-img {
     width: 100% !important;
     height: 100% !important;
-    max-height: 680px !important;
+    min-height: 100% !important;
   }
 }
 
