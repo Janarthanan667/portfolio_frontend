@@ -502,7 +502,8 @@ body {
   }
 
   .hero-portrait-img {
-    height: 680px !important;
+    width: 100% !important;
+    height: 100% !important;
     max-height: 680px !important;
   }
 }
