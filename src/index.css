@@ -500,6 +500,11 @@ body {
     max-height: 680px;
     overflow: hidden;
   }
+
+  .hero-portrait-img {
+    height: 680px !important;
+    max-height: 680px !important;
+  }
 }
 
 @media (max-width: 768px) {
