@@ -204,7 +204,10 @@ export default function GridDistortion({
       className={className}
       style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden', cursor: mode === 'drag' ? 'grab' : 'default' }}
     >
-      <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
+      <canvas
+        ref={canvasRef}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }}
+      />
     </div>
   );
 }
